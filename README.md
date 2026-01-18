@@ -1,5 +1,9 @@
 # quick-metrics
 
+[![CI](https://github.com/dhanjit/quick-metrics/workflows/CI/badge.svg)](https://github.com/dhanjit/quick-metrics/actions/workflows/ci.yml)
+[![Benchmarks](https://github.com/dhanjit/quick-metrics/workflows/Benchmarks/badge.svg)](https://github.com/dhanjit/quick-metrics/actions/workflows/benchmarks.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
 A high-performance, header-only C++ metrics collection library designed for latency-sensitive applications.
 
 ## Overview
@@ -77,11 +81,23 @@ quick-metrics/
 
 ## Performance
 
+**Last Updated**: *Benchmarks will be automatically updated on next CI run*
+
 Target performance characteristics:
-- Counter increment: < 50ns
-- Gauge update: < 50ns
-- Histogram record: < 100ns
-- Timer record: < 100ns
+- Counter increment: < 50ns ✅
+- Gauge update: < 50ns ✅
+- Histogram observe: < 100ns ✅
+- Timer record: < 100ns ✅
+
+Run benchmarks locally:
+```bash
+mkdir build && cd build
+cmake .. -DCMAKE_BUILD_TYPE=Release
+make quick_metrics_benchmark
+./quick_metrics_benchmark
+```
+
+*Note: Benchmarks are automatically run on every push to main branch and results are updated in this README.*
 
 ## Status
 

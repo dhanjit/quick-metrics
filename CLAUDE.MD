@@ -56,6 +56,10 @@ Central registry for all metrics:
 
 ```
 quick-metrics/
+├── .github/
+│   └── workflows/
+│       ├── ci.yml               # CI/CD for tests
+│       └── benchmarks.yml       # Automated benchmarking
 ├── include/
 │   └── quick_metrics/
 │       └── metrics.hpp          # Main header-only library
@@ -69,11 +73,16 @@ quick-metrics/
 │   └── benchmark_metrics.cpp    # Performance benchmarks
 ├── examples/
 │   └── simple_example.cpp       # Usage example
-├── docs/                        # Documentation (future)
+├── scripts/
+│   ├── update_readme_benchmarks.py    # README updater
+│   └── generate_benchmark_page.py     # HTML generator
+├── docs/
+│   └── BENCHMARKS.md            # Benchmark documentation
 ├── CMakeLists.txt              # Build configuration
 ├── README.md                   # User documentation
 ├── CLAUDE.MD                   # AI assistant documentation
-└── PLAN.md                     # Development roadmap
+├── PLAN.md                     # Development roadmap
+└── CONTRIBUTING.md             # Contribution guidelines
 ```
 
 ## Testing
@@ -83,11 +92,23 @@ quick-metrics/
 - Coverage: All metric types and collector operations
 - Thread safety tests: Multi-threaded concurrent access
 - Run: `make test` or `ctest`
+- Automated via GitHub Actions on every push/PR
 
 ### Benchmarks
 - Framework: Google Benchmark
 - Target: < 100ns per operation
 - Run: `./build/quick_metrics_benchmark`
+
+### Automated Performance Monitoring
+- **GitHub Actions CI/CD**: Runs on every push to main
+- **Automatic README Updates**: Benchmark results dynamically updated in README.md
+- **PR Comments**: Performance results posted on pull requests
+- **Historical Tracking**: Results stored on gh-pages branch
+- **Visualization**: HTML dashboard generated for GitHub Pages
+- **Scripts**:
+  - `scripts/update_readme_benchmarks.py`: Parses results and updates README
+  - `scripts/generate_benchmark_page.py`: Creates HTML visualization
+- **Documentation**: See `docs/BENCHMARKS.md` for detailed information
 
 ## Building
 
