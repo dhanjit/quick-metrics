@@ -1,0 +1,59 @@
+# Build directories
+build/
+cmake-build-*/
+*.out
+
+# Compiled Object files
+*.o
+*.obj
+*.lo
+*.slo
+
+# Compiled Dynamic libraries
+*.so
+*.dylib
+*.dll
+
+# Compiled Static libraries
+*.a
+*.lib
+*.la
+
+# Executables
+*.exe
+*.app
+*.x
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+*.cmake
+!CMakeLists.txt
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Test outputs
+test_detail.xml
+Testing/
+
+# Benchmark results
+*.json
+benchmark_results/
+
+# Coverage
+*.gcda
+*.gcno
+*.gcov
+coverage/
+
+# Profiling
+*.prof
+perf.data*
